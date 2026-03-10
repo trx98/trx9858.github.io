@@ -1,0 +1,1671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KoshurAI — Elite AI & Data Science Mentorship</title>
+<meta name="description" content="KoshurAI: 6 years of expert 1-on-1 AI & Data Science mentorship. Fully customized learning plans. 150+ professionals transformed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400;1,500&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+/* ===== TOKENS ===== */
+:root {
+  --black: #000000;
+  --red: #EE3F2C;
+  --red-glow: rgba(238,63,44,0.25);
+  --white: #FFFFFF;
+  --off-white: #f8f8f8;
+  --grey-60: rgba(255,255,255,0.6);
+  --grey-20: rgba(255,255,255,0.2);
+  --grey-08: rgba(255,255,255,0.08);
+  --grey-04: rgba(255,255,255,0.04);
+  --surface: rgba(255,255,255,0.03);
+  --border: rgba(255,255,255,0.1);
+  --border-subtle: rgba(255,255,255,0.06);
+  --font-head: 'Barlow', sans-serif;
+  --font-accent: 'Instrument Serif', serif;
+  --font-body: 'Barlow', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
+}
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: #000; }
+::-webkit-scrollbar-thumb { background: var(--red); border-radius: 2px; }
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* LAYOUT */
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 4rem; }
+@media(max-width: 768px) { .wrap { padding: 0 2rem; } }
+
+/* CLIP-PATH BUTTONS */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.875rem;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: background 200ms ease, transform 200ms ease, box-shadow 200ms ease;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  position: relative;
+  padding: 0.875rem 2rem;
+  border-radius: 2px;
+}
+.btn-primary {
+  background: var(--off-white);
+  color: #171717;
+  border-radius: 2px;
+}
+.btn-primary:hover {
+  background: #ffffff;
+  transform: scale(1.03);
+}
+.btn-secondary {
+  background: var(--white);
+  color: var(--black);
+  border-radius: 2px;
+}
+.btn-secondary:hover {
+  background: var(--off-white);
+  transform: scale(1.03);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--white);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 2px;
+}
+.btn-ghost:hover {
+  background: rgba(255,255,255,0.06);
+  border-color: rgba(255,255,255,0.5);
+}
+.btn-red {
+  background: var(--red);
+  color: var(--white);
+  border-radius: 2px;
+}
+.btn-red:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 28px var(--red-glow);
+}
+.btn-lg { padding: 1.1rem 2.5rem; font-size: 0.95rem; }
+
+/* GLASS CARD */
+.glass {
+  background: rgba(255,255,255,0.03);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  border: 1px solid rgba(255,255,255,0.12);
+  box-shadow: inset 0 1px 2px rgba(255,255,255,0.15);
+  position: relative;
+  overflow: hidden;
+}
+.glass::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.06) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+/* EYEBROW */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--red);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.eyebrow::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: var(--red);
+}
+
+/* HEADINGS */
+h2.section-head {
+  font-family: var(--font-head);
+  font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  color: var(--white);
+}
+h2.section-head em {
+  color: var(--red);
+  font-style: normal;
+}
+.muted { color: var(--grey-60); font-size: 1rem; line-height: 1.75; }
+
+/* REVEAL ANIMATION */
+.reveal { opacity: 0; transform: translateY(28px); }
+.reveal.on { opacity: 1; transform: none; transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1); }
+
+/* ===== FLOATING CONSULTATION WIDGET ===== */
+#consult-widget {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 900;
+  border-radius: 1.25rem;
+  padding: 1.25rem 1.5rem;
+  width: 240px;
+  transform: translateY(100px);
+  opacity: 0;
+  transition: all 0.6s cubic-bezier(0.16,1,0.3,1);
+}
+#consult-widget.show { transform: translateY(0); opacity: 1; }
+.cw-title {
+  font-family: var(--font-head);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.75rem;
+}
+.cw-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--red);
+  color: white;
+  padding: 0.6rem 1rem;
+  border-radius: 2px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 200ms;
+  width: 100%;
+  justify-content: center;
+}
+.cw-btn:hover { transform: scale(1.05); box-shadow: 0 0 20px var(--red-glow); }
+@media(max-width: 768px) { #consult-widget { display: none; } }
+
+/* ===== NAVBAR — TRANSPARENT, NO BORDER ===== */
+#nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 4rem;
+  background: transparent;
+  transition: background 0.4s, padding 0.4s;
+}
+#nav.scrolled {
+  background: rgba(0,0,0,0.88);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  padding: 1rem 4rem;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.05);
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+}
+.nav-logo img { height: 38px; width: auto; filter: brightness(0) invert(1); }
+.nav-logo-txt {
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: #ffffff;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 0.45rem 1rem;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+.nav-links a:hover { background: rgba(255,255,255,0.1); }
+.nav-cta-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--off-white);
+  color: #171717;
+  padding: 0.6rem 1.4rem;
+  font-weight: 600;
+  font-size: 0.82rem;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: background 200ms, transform 200ms;
+}
+.nav-cta-btn:hover { background: #ffffff; transform: scale(1.03); }
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 6px;
+}
+.hamburger span { display: block; width: 22px; height: 1.5px; background: white; border-radius: 99px; transition: all 0.3s; }
+
+/* MOBILE MENU */
+#mob-menu {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.97);
+  z-index: 998;
+  padding: 8rem 2rem;
+  backdrop-filter: blur(24px);
+}
+#mob-menu.open { display: flex; flex-direction: column; }
+#mob-menu a {
+  font-family: var(--font-head);
+  font-size: 1.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: white;
+  text-decoration: none;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border-subtle);
+  letter-spacing: -0.04em;
+  transition: color 0.2s;
+}
+#mob-menu a:hover { color: var(--red); }
+#mob-menu a.mob-cta { color: var(--red); border: none; margin-top: 1rem; }
+
+/* ===== HERO ===== */
+#hero {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero-video-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.hero-video-bg video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+/* NO color overlays — pure video */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 2rem;
+  padding-bottom: 250px;
+  max-width: 900px;
+}
+
+/* LIQUID GLASS BADGE */
+.hero-badge-outer {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border-radius: 999px;
+  padding: 5px;
+  margin-bottom: 2.5rem;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+.hero-badge-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 999px;
+  padding: 0.35rem 1.1rem;
+  color: #171717;
+  font-family: var(--font-head);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition: background 0.2s;
+  cursor: default;
+}
+.hero-badge-inner:hover { background: rgba(255,255,255,1); }
+.hbadge-star { color: #EE3F2C; font-size: 0.7rem; }
+
+/* HERO HEADLINE */
+.hero-h1 {
+  font-size: 64px;
+  line-height: 1.05;
+  margin-bottom: 1.5rem;
+  color: #ffffff;
+}
+.hero-h1 .line-barlow {
+  font-family: var(--font-head);
+  font-weight: 300;
+  display: block;
+}
+.hero-h1 .line-serif {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-weight: 400;
+  display: block;
+}
+.hero-sub {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  color: rgba(255,255,255,0.75);
+  max-width: 520px;
+  margin-bottom: 2.5rem;
+  line-height: 1.75;
+}
+.hero-sub strong { color: white; font-weight: 600; }
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 4rem;
+}
+
+/* HERO KPIs */
+.hero-kpis {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255,255,255,0.15);
+}
+.kpi-item { text-align: center; }
+.kpi-val {
+  font-family: var(--font-head);
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  color: white;
+}
+.kpi-val span { color: var(--red); }
+.kpi-lbl {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: rgba(255,255,255,0.6);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: 0.2rem;
+}
+.kpi-sep { width: 1px; height: 40px; background: rgba(255,255,255,0.12); }
+
+/* CORNER ACCENTS — 4 white squares at corners of hero content */
+.hero-frame {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3rem 3.5rem;
+}
+.corner {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: #ffffff;
+}
+.corner-tl { top: 0; left: 0; }
+.corner-tr { top: 0; right: 0; }
+.corner-bl { bottom: 0; left: 0; }
+.corner-br { bottom: 0; right: 0; }
+
+.hero-scroll {
+  position: absolute;
+  bottom: 2.5rem;
+  right: 4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  z-index: 3;
+}
+.hero-scroll span {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 0.15em;
+  writing-mode: vertical-lr;
+}
+.scroll-line {
+  width: 1px; height: 50px;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.6), transparent);
+  animation: scrollDrop 2s ease-in-out infinite;
+}
+@keyframes scrollDrop {
+  0%,100%{opacity:0;transform:scaleY(0);transform-origin:top}
+  50%{opacity:1;transform:scaleY(1)}
+}
+
+/* ===== TRUST BAND ===== */
+#trust {
+  padding: 2.5rem 0;
+  background: rgba(255,255,255,0.02);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.trust-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+  flex-wrap: wrap;
+}
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.82rem;
+  color: var(--grey-60);
+  font-weight: 500;
+}
+.trust-item svg { color: var(--red); flex-shrink: 0; }
+.trust-item strong { color: white; }
+.trust-div { width: 1px; height: 24px; background: var(--border-subtle); }
+
+/* ===== SERVICES ===== */
+#services {
+  padding: 7rem 0;
+  background: #000;
+}
+.section-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+.section-header .eyebrow { margin-bottom: 1rem; }
+.section-header .muted { max-width: 500px; margin: 0.75rem auto 0; }
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+.service-card {
+  border-radius: 1.25rem;
+  padding: 2rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: default;
+}
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(238,63,44,0.15);
+}
+.service-card:hover::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--red), transparent);
+  border-radius: 1.25rem 1.25rem 0 0;
+}
+.svc-icon {
+  width: 48px; height: 48px;
+  border-radius: 0.75rem;
+  background: rgba(238,63,44,0.1);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 1.25rem;
+  font-size: 1.25rem;
+  position: relative;
+}
+.svc-icon svg { color: var(--red); }
+.svc-title {
+  font-family: var(--font-head);
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.6rem;
+  color: white;
+}
+.svc-desc { font-size: 0.84rem; color: var(--grey-60); line-height: 1.7; }
+.svc-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  color: var(--red);
+  letter-spacing: 0.06em;
+  background: rgba(238,63,44,0.08);
+  border: 1px solid rgba(238,63,44,0.15);
+  padding: 0.2rem 0.6rem;
+  border-radius: 2px;
+}
+
+/* ===== WHY CHOOSE US ===== */
+#why {
+  padding: 7rem 0;
+  background: rgba(255,255,255,0.015);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.why-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+.why-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+.why-feat {
+  border-radius: 1rem;
+  padding: 1.75rem;
+  transition: all 0.3s;
+}
+.why-feat:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 0 1px rgba(238,63,44,0.2);
+}
+.wf-icon {
+  width: 44px; height: 44px;
+  border-radius: 0.65rem;
+  background: rgba(238,63,44,0.08);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 1rem;
+}
+.wf-icon svg { color: var(--red); }
+.wf-title {
+  font-family: var(--font-head);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.4rem;
+}
+.wf-desc { font-size: 0.8rem; color: var(--grey-60); line-height: 1.65; }
+.why-compare-list { display: flex; flex-direction: column; gap: 0.7rem; }
+.comp-row {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.9rem 1.1rem;
+  border-radius: 0.75rem;
+  border: 1px solid;
+}
+.comp-row.bad {
+  background: rgba(255,255,255,0.01);
+  border-color: var(--border-subtle);
+}
+.comp-row.good {
+  background: rgba(238,63,44,0.04);
+  border-color: rgba(238,63,44,0.15);
+}
+.comp-row.good:hover {
+  background: rgba(238,63,44,0.07);
+  border-color: rgba(238,63,44,0.3);
+}
+.comp-icon {
+  width: 24px; height: 24px;
+  border-radius: 0.4rem;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.comp-icon.bad-ic { background: rgba(255,255,255,0.04); color: var(--grey-60); }
+.comp-icon.good-ic { background: rgba(238,63,44,0.15); color: var(--red); }
+.comp-text { font-size: 0.84rem; }
+.comp-text.bad-tx { color: var(--grey-60); text-decoration: line-through; text-decoration-color: rgba(255,255,255,0.1); }
+.comp-text.good-tx { color: white; font-weight: 600; }
+
+/* ===== PROCESS ===== */
+#process {
+  padding: 7rem 0;
+  background: #000;
+}
+.process-timeline {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  margin-top: 4rem;
+  position: relative;
+}
+.process-timeline::before {
+  content: '';
+  position: absolute;
+  top: 2.5rem;
+  left: 4rem;
+  right: 4rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--red), transparent);
+}
+.process-step {
+  flex: 1;
+  text-align: center;
+  padding: 0 1.5rem;
+  position: relative;
+}
+.step-num {
+  width: 5rem; height: 5rem;
+  border-radius: 0;
+  clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+  background: rgba(238,63,44,0.08);
+  border: 1px solid rgba(238,63,44,0.2);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1.5rem;
+  font-family: var(--font-head);
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: var(--red);
+  position: relative;
+  z-index: 1;
+  transition: all 0.3s;
+}
+.process-step:hover .step-num {
+  background: rgba(238,63,44,0.15);
+  border-color: var(--red);
+  box-shadow: 0 0 30px var(--red-glow);
+}
+.step-title {
+  font-family: var(--font-head);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+  color: white;
+}
+.step-desc { font-size: 0.8rem; color: var(--grey-60); line-height: 1.65; }
+
+/* ===== TESTIMONIALS ===== */
+#testimonials {
+  padding: 7rem 0;
+  background: rgba(255,255,255,0.015);
+  border-top: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+.marquee-wrap {
+  overflow: hidden;
+  position: relative;
+  margin-top: 3.5rem;
+}
+.marquee-wrap::before,
+.marquee-wrap::after {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0; width: 160px;
+  z-index: 2; pointer-events: none;
+}
+.marquee-wrap::before { left: 0; background: linear-gradient(to right, rgba(0,0,0,0.95), transparent); }
+.marquee-wrap::after { right: 0; background: linear-gradient(to left, rgba(0,0,0,0.95), transparent); }
+.marquee-track {
+  display: flex;
+  gap: 1.25rem;
+  width: max-content;
+  animation: marqueeAnim 38s linear infinite;
+}
+.marquee-track:hover { animation-play-state: paused; }
+@keyframes marqueeAnim {
+  0%{transform:translateX(0)}
+  100%{transform:translateX(-50%)}
+}
+.tcard {
+  width: 360px;
+  border-radius: 1.25rem;
+  padding: 1.75rem;
+  flex-shrink: 0;
+  transition: all 0.25s;
+  position: relative;
+}
+.tcard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.4);
+  border-color: rgba(238,63,44,0.2) !important;
+}
+.tcard-stars { color: #F59E0B; font-size: 0.78rem; letter-spacing: 0.08em; margin-bottom: 0.75rem; }
+.tcard-quote { font-size: 0.88rem; color: var(--grey-60); line-height: 1.75; margin-bottom: 1.25rem; }
+.tcard-quote strong { color: white; font-weight: 600; }
+.tcard-author { display: flex; align-items: center; gap: 0.75rem; }
+.tcard-av {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 0.72rem; color: white;
+  flex-shrink: 0;
+}
+.tcard-name { font-weight: 700; font-size: 0.82rem; color: white; }
+.tcard-role { font-family: var(--font-mono); font-size: 0.62rem; color: var(--grey-60); }
+.verified { font-family: var(--font-mono); font-size: 0.58rem; color: #22C55E; font-weight: 700; margin-left: 0.25rem; }
+
+/* ===== PLANS ===== */
+#plans {
+  padding: 7rem 0;
+  background: #000;
+  border-top: 1px solid var(--border-subtle);
+}
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+  margin-top: 4rem;
+}
+.plan-card {
+  border-radius: 1.5rem;
+  padding: 2.25rem;
+  position: relative;
+  transition: all 0.3s;
+  border: 1px solid var(--border-subtle);
+}
+.plan-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.4);
+}
+.plan-card.featured {
+  border-color: rgba(238,63,44,0.3);
+  box-shadow: 0 0 0 1px rgba(238,63,44,0.08), 0 0 80px rgba(238,63,44,0.06);
+}
+.plan-badge {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--red);
+  color: white;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 800;
+  padding: 0.3rem 1rem;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  border-radius: 2px;
+}
+.plan-tier {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  color: var(--red);
+}
+.plan-name {
+  font-family: var(--font-head);
+  font-size: 1.4rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.4rem;
+}
+.plan-desc { font-size: 0.82rem; color: var(--grey-60); line-height: 1.65; margin-bottom: 1.5rem; }
+.plan-divider { height: 1px; background: var(--border-subtle); margin-bottom: 1.5rem; }
+.plan-features { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; margin-bottom: 1.75rem; }
+.plan-features li { display: flex; align-items: flex-start; gap: 0.55rem; font-size: 0.82rem; }
+.plan-features li .fi { flex-shrink: 0; margin-top: 0.05rem; font-weight: 900; }
+.plan-features li.inc { color: rgba(255,255,255,0.8); }
+.plan-features li.inc .fi { color: var(--red); }
+.plan-features li.exc { color: var(--grey-20); text-decoration: line-through; }
+.plan-features li.exc .fi { color: var(--grey-20); }
+.plan-btn { display: flex; }
+.plan-btn .btn { width: 100%; justify-content: center; }
+
+/* ===== AUDIENCE ===== */
+#audience {
+  padding: 7rem 0;
+  background: rgba(255,255,255,0.015);
+  border-top: 1px solid var(--border-subtle);
+}
+.audience-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+  margin-top: 3.5rem;
+}
+.aud-card {
+  border-radius: 1.25rem;
+  padding: 1.75rem;
+  text-align: center;
+  transition: all 0.3s;
+}
+.aud-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 0 1px rgba(238,63,44,0.2);
+}
+.aud-icon {
+  width: 56px; height: 56px;
+  border-radius: 1rem;
+  background: rgba(238,63,44,0.08);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1rem;
+  font-size: 1.4rem;
+}
+.aud-title {
+  font-family: var(--font-head);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.4rem;
+}
+.aud-desc { font-size: 0.78rem; color: var(--grey-60); line-height: 1.65; }
+
+/* ===== TRACKS ===== */
+#tracks {
+  padding: 7rem 0;
+  background: #000;
+  border-top: 1px solid var(--border-subtle);
+}
+.tracks-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 3.5rem;
+}
+.track-card {
+  border-radius: 1rem;
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s;
+  cursor: default;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255,255,255,0.02);
+}
+.track-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(238,63,44,0.25);
+  box-shadow: 0 12px 36px rgba(0,0,0,0.3);
+}
+.track-top-bar {
+  position: absolute;
+  top: 0; left: 0;
+  height: 2px; width: 0;
+  background: var(--red);
+  transition: width 0.4s cubic-bezier(0.34,1.56,0.64,1);
+}
+.track-card:hover .track-top-bar { width: 100%; }
+.track-em { font-size: 1.5rem; margin-bottom: 0.6rem; display: block; }
+.track-name {
+  font-family: var(--font-head);
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  color: white;
+  margin-bottom: 0.2rem;
+}
+.track-sub { font-family: var(--font-mono); font-size: 0.62rem; color: var(--grey-60); }
+.track-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--red);
+  text-decoration: none;
+  margin-top: 0.75rem;
+  transition: gap 0.2s;
+}
+.track-link:hover { gap: 0.55rem; }
+
+/* ===== FINAL CTA ===== */
+#final-cta {
+  padding: 10rem 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  background: #000;
+}
+.cta-glow {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(238,63,44,0.08) 0%, transparent 65%);
+  pointer-events: none;
+}
+.cta-h {
+  font-family: var(--font-head);
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+  line-height: 1.0;
+  margin-bottom: 1.25rem;
+  color: white;
+}
+.cta-h span { color: var(--red); }
+.cta-sub { font-size: 1rem; color: var(--grey-60); max-width: 480px; margin: 0 auto 2.5rem; line-height: 1.75; }
+.cta-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+/* ===== FOOTER ===== */
+footer {
+  background: #000;
+  border-top: 1px solid var(--border-subtle);
+  padding: 4rem 0 2rem;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3.5rem;
+  margin-bottom: 3rem;
+}
+.footer-brand img { height: 44px; margin-bottom: 0.75rem; display: block; filter: brightness(0) invert(1); }
+.footer-brand p { font-size: 0.8rem; color: var(--grey-60); line-height: 1.75; max-width: 220px; }
+.footer-socials { display: flex; gap: 0.5rem; margin-top: 1rem; }
+.fsoc {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border-subtle);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--grey-60);
+  text-decoration: none;
+  transition: all 0.25s;
+  font-size: 0.7rem;
+}
+.fsoc:hover {
+  background: rgba(238,63,44,0.1);
+  border-color: rgba(238,63,44,0.35);
+  color: var(--red);
+  transform: translateY(-2px);
+}
+.footer-col h5 {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--grey-60);
+  margin-bottom: 1rem;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+.footer-col a { font-size: 0.82rem; color: rgba(255,255,255,0.45); text-decoration: none; transition: color 0.2s; }
+.footer-col a:hover { color: var(--red); }
+.footer-bottom {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.footer-copy { font-family: var(--font-mono); font-size: 0.68rem; color: var(--grey-60); }
+.sys-status { display: flex; align-items: center; gap: 0.4rem; font-family: var(--font-mono); font-size: 0.65rem; color: var(--grey-60); }
+.sys-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #22C55E;
+  box-shadow: 0 0 6px rgba(34,197,94,0.6);
+  animation: pulse-dot 2s infinite;
+}
+@keyframes pulse-dot {
+  0%,100%{opacity:1;transform:scale(1)}
+  50%{opacity:0.5;transform:scale(0.8)}
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width: 1024px) {
+  .services-grid, .plans-grid, .tracks-grid { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .why-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .audience-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media(max-width: 768px) {
+  #nav { padding: 1.25rem 2rem; }
+  #nav.scrolled { padding: 0.85rem 2rem; }
+  .nav-links, .nav-cta-btn { display: none; }
+  .hamburger { display: flex; }
+  .hero-h1 { font-size: 2.4rem; }
+  .hero-kpis { gap: 1.5rem; }
+  .kpi-sep { display: none; }
+  .hero-frame { padding: 2rem 1.5rem; }
+  .services-grid, .plans-grid, .tracks-grid, .audience-grid { grid-template-columns: 1fr; }
+  .why-features { grid-template-columns: 1fr; }
+  .process-timeline { flex-direction: column; gap: 1.5rem; }
+  .process-timeline::before { display: none; }
+  .footer-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .hero-actions .btn { flex: 1; justify-content: center; }
+  .hero-scroll { display: none; }
+  .hero-content { padding-bottom: 120px; }
+}
+
+/* PULSE ANIMATION */
+.wa-pulse { animation: wa-p 2.8s ease-in-out infinite; }
+@keyframes wa-p {
+  0%,100%{box-shadow: 0 0 28px var(--red-glow), 0 0 0 0 rgba(238,63,44,0.2)}
+  65%{box-shadow: 0 0 28px var(--red-glow), 0 0 0 18px rgba(238,63,44,0)}
+}
+</style>
+</head>
+<body>
+
+<!-- FLOATING CONSULTATION WIDGET -->
+<div id="consult-widget" class="glass">
+  <div class="cw-title">
+    <svg style="display:inline;vertical-align:middle;margin-right:0.4rem;color:var(--red)" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.83 11.5a19.79 19.79 0 01-3.07-8.67A2 2 0 012.73 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 9.91a16 16 0 006.29 6.29l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+    Book Free Consultation
+  </div>
+  <a href="https://wa.me/9796397669?text=I want to book a free consultation" target="_blank" class="cw-btn">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Book a Call
+  </a>
+</div>
+
+<!-- NAVBAR — FULLY TRANSPARENT -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <img src="https://raw.githubusercontent.com/trx98/Predicting-Customer-Annual-Spending-Using-Behavioral-Metrics/main/logo_new.png" alt="KoshurAI">
+    <span class="nav-logo-txt">KoshurAI</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#tracks">Tracks</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#plans">Plans</a></li>
+    <li><a href="#audience">About</a></li>
+  </ul>
+  <a href="https://wa.me/9796397669" target="_blank" class="nav-cta-btn">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Book Free Call
+  </a>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div id="mob-menu">
+  <a href="#services" onclick="toggleMenu()">Services</a>
+  <a href="#tracks" onclick="toggleMenu()">Tracks</a>
+  <a href="#testimonials" onclick="toggleMenu()">Reviews</a>
+  <a href="#plans" onclick="toggleMenu()">Plans</a>
+  <a href="#audience" onclick="toggleMenu()">About</a>
+  <a href="https://wa.me/9796397669" target="_blank" class="mob-cta">Book Free Call →</a>
+</div>
+
+<!-- HERO — FULL SCREEN VIDEO, NO OVERLAY -->
+<section id="hero">
+  <div class="hero-video-bg">
+    <video autoplay muted loop playsinline>
+      <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260306_074215_04640ca7-042c-45d6-bb56-58b1e8a42489.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <div class="hero-content" id="hero-content">
+    <!-- LIQUID GLASS BADGE -->
+    <div class="hero-badge-outer" id="hero-badge">
+      <div class="hero-badge-inner">
+        <span class="hbadge-star">★</span>
+        Featured Mentor · 4.9 Rated · 150+ Professionals
+      </div>
+    </div>
+
+    <!-- CORNER ACCENT FRAME -->
+    <div class="hero-frame" id="hero-frame">
+      <div class="corner corner-tl"></div>
+      <div class="corner corner-tr"></div>
+      <div class="corner corner-bl"></div>
+      <div class="corner corner-br"></div>
+
+      <h1 class="hero-h1">
+        <span class="line-barlow" id="hl1">Not a course.</span>
+        <span class="line-serif" id="hl2">Your AI Career,</span>
+        <span class="line-barlow" id="hl3" style="font-weight:800;">Personally Engineered.</span>
+      </h1>
+
+      <p class="hero-sub" id="hero-sub">
+        The only <strong>1-on-1 mentorship</strong> with a <strong>fully customized</strong> learning plan built around your background, your goals, and your pace — by an expert with <strong>6+ years</strong> building production AI.
+      </p>
+
+      <div class="hero-actions" id="hero-actions">
+        <a href="https://wa.me/9796397669?text=I want to start my AI journey" target="_blank" class="btn btn-primary btn-lg">
+          Start Your Journey
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#tracks" class="btn btn-ghost btn-lg">Explore Tracks</a>
+      </div>
+    </div>
+
+    <div class="hero-kpis" id="hero-kpis">
+      <div class="kpi-item">
+        <div class="kpi-val">150<span>+</span></div>
+        <div class="kpi-lbl">Professionals Trained</div>
+      </div>
+      <div class="kpi-sep"></div>
+      <div class="kpi-item">
+        <div class="kpi-val">70<span>+</span></div>
+        <div class="kpi-lbl">Certifications</div>
+      </div>
+      <div class="kpi-sep"></div>
+      <div class="kpi-item">
+        <div class="kpi-val">4.9<span>★</span></div>
+        <div class="kpi-lbl">Mentor Rating</div>
+      </div>
+      <div class="kpi-sep"></div>
+      <div class="kpi-item">
+        <div class="kpi-val">100<span>+</span></div>
+        <div class="kpi-lbl">Technologies</div>
+      </div>
+      <div class="kpi-sep"></div>
+      <div class="kpi-item">
+        <div class="kpi-val">6<span>+</span></div>
+        <div class="kpi-lbl">Years Expertise</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <span>SCROLL</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- TRUST BAND -->
+<div id="trust">
+  <div class="wrap">
+    <div class="trust-inner">
+      <div class="trust-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        <strong>$0</strong> Upfront — Free Consultation
+      </div>
+      <div class="trust-div"></div>
+      <div class="trust-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+        <strong>1-on-1</strong> Every Session
+      </div>
+      <div class="trust-div"></div>
+      <div class="trust-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+        <strong>100%</strong> Customized Curriculum
+      </div>
+      <div class="trust-div"></div>
+      <div class="trust-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        <strong>Production-Ready</strong> Projects
+      </div>
+      <div class="trust-div"></div>
+      <div class="trust-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        <strong>100+</strong> Technologies
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="section-header">
+      <p class="eyebrow reveal">What We Offer</p>
+      <h2 class="section-head reveal" style="margin-top:0.75rem">Elite AI & Data Science <em>Mentorship</em></h2>
+      <p class="muted reveal">Every service is built around you — your goals, your pace, your career ambitions.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card glass reveal">
+        <div class="svc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg></div>
+        <div class="svc-title">1-on-1 Mentorship</div>
+        <div class="svc-desc">Dedicated live sessions with Adil — a practitioner building production AI daily. No group sessions, no pre-recorded videos. Pure personal attention focused entirely on your goals.</div>
+        <div class="svc-tag">● LIVE SESSIONS ONLY</div>
+      </div>
+      <div class="service-card glass reveal">
+        <div class="svc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+        <div class="svc-title">Custom Learning Plans</div>
+        <div class="svc-desc">Your unique curriculum architected from scratch — your background, your industry, your timeline. Zero generic syllabi. Every session is precisely calibrated to accelerate your specific career path.</div>
+        <div class="svc-tag">● ZERO GENERIC CONTENT</div>
+      </div>
+      <div class="service-card glass reveal">
+        <div class="svc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div>
+        <div class="svc-title">Production AI Projects</div>
+        <div class="svc-desc">Build and deploy real-world AI apps from day one. No toy examples, no synthetic datasets. Ship production-ready ML models, LLM systems, and AI applications that work in the real world.</div>
+        <div class="svc-tag">● PRODUCTION-FIRST</div>
+      </div>
+      <div class="service-card glass reveal">
+        <div class="svc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg></div>
+        <div class="svc-title">Generative AI & LLMs</div>
+        <div class="svc-desc">Master cutting-edge LLMs, embeddings, vector databases, RAG pipelines, autonomous agents, and multi-modal AI. Stay ahead of the curve with live curriculum that covers the latest innovations.</div>
+        <div class="svc-tag">● LIVE CURRICULUM</div>
+      </div>
+      <div class="service-card glass reveal">
+        <div class="svc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <div class="svc-title">Career Acceleration</div>
+        <div class="svc-desc">From portfolio building to career positioning and strategic guidance. We don't just teach AI — we engineer your career transition with precision and purpose.</div>
+        <div class="svc-tag">● CAREER OUTCOMES</div>
+      </div>
+      <div class="service-card glass reveal">
+        <div class="svc-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+        <div class="svc-title">All Skill Levels</div>
+        <div class="svc-desc">Whether you're a complete beginner or a seasoned developer, the curriculum adapts. Students, working professionals, and entrepreneurs all receive a perfectly calibrated learning experience.</div>
+        <div class="svc-tag">● BEGINNER TO EXPERT</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section id="why">
+  <div class="wrap">
+    <div class="why-grid">
+      <div>
+        <p class="eyebrow reveal">Why KoshurAI</p>
+        <h2 class="section-head reveal" style="margin:0.75rem 0 1.75rem">Not a course.<br><em>A partnership.</em></h2>
+        <div class="why-compare-list">
+          <div class="comp-row bad reveal"><div class="comp-icon bad-ic">✕</div><div class="comp-text bad-tx">Pre-recorded, one-size-fits-all lectures.</div></div>
+          <div class="comp-row good reveal"><div class="comp-icon good-ic">✓</div><div class="comp-text good-tx">Live 1-on-1 sessions, 100% tailored to you.</div></div>
+          <div class="comp-row bad reveal"><div class="comp-icon bad-ic">✕</div><div class="comp-text bad-tx">Generic syllabus built for the masses.</div></div>
+          <div class="comp-row good reveal"><div class="comp-icon good-ic">✓</div><div class="comp-text good-tx">Fully custom curriculum for your exact career goal.</div></div>
+          <div class="comp-row bad reveal"><div class="comp-icon bad-ic">✕</div><div class="comp-text bad-tx">No real projects, no deployment experience.</div></div>
+          <div class="comp-row good reveal"><div class="comp-icon good-ic">✓</div><div class="comp-text good-tx">Ship production-ready AI apps from day one.</div></div>
+          <div class="comp-row bad reveal"><div class="comp-icon bad-ic">✕</div><div class="comp-text bad-tx">Outdated curriculum from years ago.</div></div>
+          <div class="comp-row good reveal"><div class="comp-icon good-ic">✓</div><div class="comp-text good-tx">Live: LLMs, Agentic AI, Advanced RAG, Deployment — NOW.</div></div>
+        </div>
+      </div>
+      <div class="why-features">
+        <div class="why-feat glass reveal">
+          <div class="wf-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div>
+          <div class="wf-title">Fast Delivery</div>
+          <div class="wf-desc">Structured learning paths engineered for maximum velocity. Go from zero to deployed in weeks, not years.</div>
+        </div>
+        <div class="why-feat glass reveal">
+          <div class="wf-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div>
+          <div class="wf-title">Reliable Service</div>
+          <div class="wf-desc">Consistent, accountable mentorship. Sessions are structured, outcomes are tracked, progress is measurable.</div>
+        </div>
+        <div class="why-feat glass reveal">
+          <div class="wf-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg></div>
+          <div class="wf-title">Advanced Tech</div>
+          <div class="wf-desc">Always current. Curriculum covers LLMs, agentic AI, vector DBs, and production deployment — never outdated theory.</div>
+        </div>
+        <div class="why-feat glass reveal">
+          <div class="wf-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.83 11.5a19.79 19.79 0 01-3.07-8.67A2 2 0 012.73 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 9.91a16 16 0 006.29 6.29l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+          <div class="wf-title">Direct Support</div>
+          <div class="wf-desc">Direct WhatsApp line. Real-time answers to questions. A mentor who is invested in your success as deeply as you are.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="wrap">
+    <div class="section-header">
+      <p class="eyebrow reveal">How It Works</p>
+      <h2 class="section-head reveal" style="margin-top:0.75rem">Your Journey to <em>AI Mastery</em></h2>
+      <p class="muted reveal">A structured, high-velocity process designed to transform your career.</p>
+    </div>
+    <div class="process-timeline reveal">
+      <div class="process-step">
+        <div class="step-num">01</div>
+        <div class="step-title">Free Consultation</div>
+        <div class="step-desc">A 30-min call to understand your background, goals, and ideal timeline. No pressure, no commitment.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">02</div>
+        <div class="step-title">Custom Planning</div>
+        <div class="step-desc">We architect a fully personalized curriculum from scratch — tailored to your exact career path and skillset.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">03</div>
+        <div class="step-title">Live Execution</div>
+        <div class="step-desc">Weekly 1-on-1 sessions, real projects, production deployments. You build. You ship. You grow.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">04</div>
+        <div class="step-title">Career Launch</div>
+        <div class="step-desc">Portfolio review, career positioning, and interview prep. You leave with skills, projects, and confidence that speak for themselves.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="wrap">
+    <div class="section-header">
+      <p class="eyebrow reveal">Student Reviews</p>
+      <h2 class="section-head reveal" style="margin-top:0.75rem">Trusted by <em>Professionals</em></h2>
+    </div>
+  </div>
+  <div class="marquee-wrap">
+    <div class="marquee-track" id="marquee-track">
+      <div class="tcard glass">
+        <div class="tcard-stars">★★★★★</div>
+        <div class="tcard-quote">"<strong>Excellent Tutor!</strong> Adil explains complex ML concepts with absolute clarity. My first production model shipped because of this mentorship — nothing else came close."</div>
+        <div class="tcard-author">
+          <div class="tcard-av" style="background:linear-gradient(135deg,#EE3F2C,#1a0000)">RK</div>
+          <div><div class="tcard-name">Rahul K. <span class="verified">✓ Verified</span></div><div class="tcard-role">Data Analyst → ML Engineer</div></div>
+        </div>
+      </div>
+      <div class="tcard glass">
+        <div class="tcard-stars">★★★★★</div>
+        <div class="tcard-quote">"<strong>Game-Changer!</strong> Zero Python to deploying a GenAI app in 8 weeks. The <strong>customized plan</strong> made all the difference. No course does this."</div>
+        <div class="tcard-author">
+          <div class="tcard-av" style="background:linear-gradient(135deg,#EE3F2C,#3d0000)">SM</div>
+          <div><div class="tcard-name">Sara M. <span class="verified">✓ Verified</span></div><div class="tcard-role">Software Eng → AI Developer</div></div>
+        </div>
+      </div>
+      <div class="tcard glass">
+        <div class="tcard-stars">★★★★★</div>
+        <div class="tcard-quote">"<strong>Outstanding Mentor!</strong> The 1-on-1 sessions are laser-focused on your goals. I got promoted within 3 months of completing the program."</div>
+        <div class="tcard-author">
+          <div class="tcard-av" style="background:linear-gradient(135deg,#EE3F2C,#600000)">AM</div>
+          <div><div class="tcard-name">Arjun M. <span class="verified">✓ Verified</span></div><div class="tcard-role">Data Scientist, Fortune 500</div></div>
+        </div>
+      </div>
+      <div class="tcard glass">
+        <div class="tcard-stars">★★★★★</div>
+        <div class="tcard-quote">"The LLM and Vector DB curriculum is <strong>miles ahead</strong> of anything else I found. Truly personalized — it knew exactly where my gaps were."</div>
+        <div class="tcard-author">
+          <div class="tcard-av" style="background:linear-gradient(135deg,#EE3F2C,#1a0000)">PV</div>
+          <div><div class="tcard-name">Priya V. <span class="verified">✓ Verified</span></div><div class="tcard-role">ML Researcher</div></div>
+        </div>
+      </div>
+      <div class="tcard glass">
+        <div class="tcard-stars">★★★★★</div>
+        <div class="tcard-quote">"KoshurAI is not a course — it's a <strong>career transformation system</strong>. The 1-on-1 format is completely unmatched anywhere online."</div>
+        <div class="tcard-author">
+          <div class="tcard-av" style="background:linear-gradient(135deg,#EE3F2C,#3d0000)">ZA</div>
+          <div><div class="tcard-name">Zara A. <span class="verified">✓ Verified</span></div><div class="tcard-role">PM → AI Product Lead</div></div>
+        </div>
+      </div>
+      <div class="tcard glass">
+        <div class="tcard-stars">★★★★★</div>
+        <div class="tcard-quote">"Coursera and Udemy can't compare. Working <strong>directly with Adil</strong> is a completely different experience — depth, pace, and personalisation are unmatched."</div>
+        <div class="tcard-author">
+          <div class="tcard-av" style="background:linear-gradient(135deg,#EE3F2C,#600000)">NK</div>
+          <div><div class="tcard-name">Nikhil K. <span class="verified">✓ Verified</span></div><div class="tcard-role">CS Student, Top Hire 2024</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRACKS -->
+<section id="tracks">
+  <div class="wrap">
+    <div class="section-header">
+      <p class="eyebrow reveal">Career Tracks</p>
+      <h2 class="section-head reveal" style="margin-top:0.75rem">Structured Paths to <em>Mastery</em></h2>
+      <p class="muted reveal">Each track is fully customized to your skill level, industry, and career ambitions.</p>
+    </div>
+    <div class="tracks-grid">
+      <div class="track-card reveal"><div class="track-top-bar"></div><span class="track-em">🐍</span><div class="track-name">Python Track</div><div class="track-sub">Zero → Advanced</div><a href="https://wa.me/9796397669?text=Python Track" target="_blank" class="track-link">Explore track →</a></div>
+      <div class="track-card reveal"><div class="track-top-bar"></div><span class="track-em">💰</span><div class="track-name">Python for Finance</div><div class="track-sub">Quant & Trading</div><a href="https://wa.me/9796397669?text=Python for Finance" target="_blank" class="track-link">Explore track →</a></div>
+      <div class="track-card reveal"><div class="track-top-bar"></div><span class="track-em">⚙️</span><div class="track-name">Python for Engineering</div><div class="track-sub">Scientific Computing</div><a href="https://wa.me/9796397669?text=Python for Engineering" target="_blank" class="track-link">Explore track →</a></div>
+      <div class="track-card reveal"><div class="track-top-bar"></div><span class="track-em">📈</span><div class="track-name">Data Analytics</div><div class="track-sub">SQL · Viz · Insights</div><a href="https://wa.me/9796397669?text=Data Analytics" target="_blank" class="track-link">Explore track →</a></div>
+      <div class="track-card reveal"><div class="track-top-bar"></div><span class="track-em">🔬</span><div class="track-name">Data Science</div><div class="track-sub">Full DS Pipeline</div><a href="https://wa.me/9796397669?text=Data Science" target="_blank" class="track-link">Explore track →</a></div>
+      <div class="track-card reveal"><div class="track-top-bar"></div><span class="track-em">🤖</span><div class="track-name">Machine Learning</div><div class="track-sub">Classical to Boosting</div><a href="https://wa.me/9796397669?text=Machine Learning" target="_blank" class="track-link">Explore track →</a></div>
+      <div class="track-card reveal"><div class="track-top-bar"></div><span class="track-em">🧠</span><div class="track-name">Deep Learning</div><div class="track-sub">TF · PyTorch · Keras</div><a href="https://wa.me/9796397669?text=Deep Learning" target="_blank" class="track-link">Explore track →</a></div>
+      <div class="track-card reveal"><div class="track-top-bar"></div><span class="track-em">⚡</span><div class="track-name">Generative AI</div><div class="track-sub">LLMs · Agents · RAG</div><a href="https://wa.me/9796397669?text=Generative AI" target="_blank" class="track-link">Explore track →</a></div>
+      <div class="track-card reveal"><div class="track-top-bar"></div><span class="track-em">🎙️</span><div class="track-name">TTS / STT Systems</div><div class="track-sub">SOTA Voice AI</div><a href="https://wa.me/9796397669?text=TTS STT" target="_blank" class="track-link">Explore track →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section id="plans">
+  <div class="wrap">
+    <div class="section-header">
+      <p class="eyebrow reveal">Pricing Plans</p>
+      <h2 class="section-head reveal" style="margin-top:0.75rem">Choose Your <em>Path</em></h2>
+      <p class="muted reveal">Every plan includes a fully customized curriculum. Book a free call to find what fits you best.</p>
+    </div>
+    <div class="plans-grid">
+      <div class="plan-card glass reveal">
+        <div class="plan-tier">Foundation</div>
+        <div class="plan-name">Getting Started</div>
+        <div class="plan-desc">Begin your AI journey with a personalized roadmap and guided real-world projects.</div>
+        <div class="plan-divider"></div>
+        <ul class="plan-features">
+          <li class="inc"><span class="fi">✓</span>Customized Learning Plan</li>
+          <li class="inc"><span class="fi">✓</span>Weekly 1-on-1 Sessions</li>
+          <li class="inc"><span class="fi">✓</span>Python & Data Foundations</li>
+          <li class="inc"><span class="fi">✓</span>4 Guided Projects</li>
+          <li class="inc"><span class="fi">✓</span>Certificate of Completion</li>
+          <li class="exc"><span class="fi">—</span>LLM & GenAI Curriculum</li>
+          <li class="exc"><span class="fi">—</span>Deployment Training</li>
+        </ul>
+        <div class="plan-btn"><a href="https://wa.me/9796397669?text=Foundation plan" target="_blank" class="btn btn-ghost">Book Free Call</a></div>
+      </div>
+      <div class="plan-card glass featured reveal">
+        <div class="plan-badge">MOST POPULAR</div>
+        <div class="plan-tier">Professional</div>
+        <div class="plan-name">Career Accelerator</div>
+        <div class="plan-desc">Full-stack AI mastery with deployment skills, live curriculum, and career positioning.</div>
+        <div class="plan-divider"></div>
+        <ul class="plan-features">
+          <li class="inc"><span class="fi">✓</span>Everything in Foundation</li>
+          <li class="inc"><span class="fi">✓</span>Bi-weekly Deep Dives</li>
+          <li class="inc"><span class="fi">✓</span>LLMs & Generative AI</li>
+          <li class="inc"><span class="fi">✓</span>Vector DBs & Embeddings</li>
+          <li class="inc"><span class="fi">✓</span>10+ Production Projects</li>
+          <li class="inc"><span class="fi">✓</span>Career Strategy & Positioning</li>
+          <li class="inc"><span class="fi">✓</span>Portfolio Review</li>
+        </ul>
+        <div class="plan-btn"><a href="https://wa.me/9796397669?text=Professional plan" target="_blank" class="btn btn-red">Book Free Call</a></div>
+      </div>
+      <div class="plan-card glass reveal">
+        <div class="plan-tier">Elite</div>
+        <div class="plan-name">Total Transformation</div>
+        <div class="plan-desc">White-glove mentorship with unlimited access, agentic AI, and end-to-end career support.</div>
+        <div class="plan-divider"></div>
+        <ul class="plan-features">
+          <li class="inc"><span class="fi">✓</span>Everything in Professional</li>
+          <li class="inc"><span class="fi">✓</span>Unlimited 1-on-1 Sessions</li>
+          <li class="inc"><span class="fi">✓</span>Agentic AI & Automation</li>
+          <li class="inc"><span class="fi">✓</span>API Design & Deployment</li>
+          <li class="inc"><span class="fi">✓</span>Direct WhatsApp Line</li>
+          <li class="inc"><span class="fi">✓</span>Career Strategy Sessions</li>
+          <li class="inc"><span class="fi">✓</span>Portfolio & Resume Review</li>
+        </ul>
+        <div class="plan-btn"><a href="https://wa.me/9796397669?text=Elite plan" target="_blank" class="btn btn-secondary">Apply Now →</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AUDIENCE -->
+<section id="audience">
+  <div class="wrap">
+    <div class="section-header">
+      <p class="eyebrow reveal">Who Is This For</p>
+      <h2 class="section-head reveal" style="margin-top:0.75rem">Built for <em>Everyone</em></h2>
+      <p class="muted reveal">No matter where you're starting from, we meet you there and take you further.</p>
+    </div>
+    <div class="audience-grid">
+      <div class="aud-card glass reveal"><div class="aud-icon">🎓</div><div class="aud-title">Students</div><div class="aud-desc">Build a portfolio that stands out before graduation. Real projects, real code, real impact.</div></div>
+      <div class="aud-card glass reveal"><div class="aud-icon">💼</div><div class="aud-title">Professionals</div><div class="aud-desc">Transition into AI roles or supercharge your current position with production-grade ML skills.</div></div>
+      <div class="aud-card glass reveal"><div class="aud-icon">🚀</div><div class="aud-title">Entrepreneurs</div><div class="aud-desc">Integrate AI into your products and workflows. Build LLM-powered apps that generate real value.</div></div>
+      <div class="aud-card glass reveal"><div class="aud-icon">🔍</div><div class="aud-title">Beginners</div><div class="aud-desc">No prior experience needed. We start from first principles and build toward mastery systematically.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section id="final-cta">
+  <div class="cta-glow"></div>
+  <div class="wrap" style="position:relative;z-index:1">
+    <p class="eyebrow reveal" style="justify-content:center;margin-bottom:1rem">Ready?</p>
+    <h2 class="cta-h reveal">Stop Watching Tutorials.<br><span>Start Building AI.</span></h2>
+    <p class="cta-sub reveal">Your personalized learning plan is one call away. No commitment, no pressure.</p>
+    <div class="cta-actions reveal">
+      <a href="https://wa.me/9796397669?text=I want to start my AI mentorship with KoshurAI" target="_blank" class="btn btn-primary btn-lg wa-pulse">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Message on WhatsApp
+      </a>
+      <a href="#plans" class="btn btn-ghost btn-lg">View Plans</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="https://raw.githubusercontent.com/trx98/Predicting-Customer-Annual-Spending-Using-Behavioral-Metrics/main/logo_new.png" alt="KoshurAI">
+        <p>1-on-1 AI & Data Science mentorship with fully customized learning plans. Building production-ready intelligence, one professional at a time.</p>
+        <div class="footer-socials">
+          <a href="https://www.linkedin.com/in/koshurai/" target="_blank" class="fsoc" title="LinkedIn">in</a>
+          <a href="https://www.instagram.com/koshurai.official/" target="_blank" class="fsoc" title="Instagram">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12s.014 3.668.072 4.948c.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24s3.668-.014 4.948-.072c4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          </a>
+          <a href="https://wa.me/9796397669" target="_blank" class="fsoc" title="WhatsApp">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </a>
+          <a href="https://www.superprof.co.in/data-science-with-python-with-hands-approach-real-world-projects-unlock-the-power-data-analysis.html" target="_blank" class="fsoc" title="Superprof" style="font-size:0.6rem;font-weight:700">SP</a>
+          <a href="https://medium.com/@koshurai" target="_blank" class="fsoc" title="Medium" style="font-size:0.75rem;font-weight:800">M</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Navigate</h5>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#tracks">Tracks</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#plans">Plans</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Programs</h5>
+        <ul>
+          <li><a href="#tracks">Python Track</a></li>
+          <li><a href="#tracks">Data Science</a></li>
+          <li><a href="#tracks">Machine Learning</a></li>
+          <li><a href="#tracks">Generative AI</a></li>
+          <li><a href="#tracks">Deep Learning</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Connect</h5>
+        <ul>
+          <li><a href="https://wa.me/9796397669" target="_blank">WhatsApp</a></li>
+          <li><a href="https://www.linkedin.com/in/koshurai/" target="_blank">LinkedIn</a></li>
+          <li><a href="https://www.instagram.com/koshurai.official/" target="_blank">Instagram</a></li>
+          <li><a href="https://medium.com/@koshurai" target="_blank">Medium Blog</a></li>
+          <li><a href="https://www.superprof.co.in/data-science-with-python-with-hands-approach-real-world-projects-unlock-the-power-data-analysis.html" target="_blank">Superprof</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 KoshurAI · All rights reserved · Adil@KoshurAI</div>
+      <div class="sys-status"><div class="sys-dot"></div> System Operational</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+// NAV SCROLL
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList[window.scrollY > 60 ? 'add' : 'remove']('scrolled');
+  document.getElementById('consult-widget').classList[window.scrollY > 600 ? 'add' : 'remove']('show');
+});
+
+// MOBILE MENU
+function toggleMenu() {
+  document.getElementById('mob-menu').classList.toggle('open');
+}
+
+// HERO GSAP ANIMATIONS
+const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+tl.fromTo('#hero-badge', { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.9 }, 0.3)
+  .fromTo('#hl1', { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 1 }, 0.5)
+  .fromTo('#hl2', { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 1 }, 0.7)
+  .fromTo('#hl3', { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 1.1 }, 0.9)
+  .fromTo('#hero-sub', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.9 }, 1.15)
+  .fromTo('#hero-actions', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8 }, 1.4)
+  .fromTo('#hero-kpis', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.8 }, 1.65)
+  .fromTo('.corner', { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.5, stagger: 0.08 }, 1.0);
+
+// SECTION HEADINGS
+gsap.utils.toArray('h2.section-head').forEach(h => {
+  gsap.fromTo(h,
+    { opacity: 0, y: 36 },
+    { opacity: 1, y: 0, duration: 1, ease: 'power3.out',
+      scrollTrigger: { trigger: h, start: 'top 88%' }
+    }
+  );
+});
+
+// REVEAL ELEMENTS
+const revealEls = document.querySelectorAll('.reveal');
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('on'), i * 50);
+      revealObs.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+revealEls.forEach(el => revealObs.observe(el));
+
+// MARQUEE DUPLICATE
+(function() {
+  const track = document.getElementById('marquee-track');
+  if (track) track.innerHTML += track.innerHTML;
+})();
+
+// PLAN CARD HOVER GLOW
+document.querySelectorAll('.plan-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    const x = ((e.clientX - r.left) / r.width) * 100;
+    const y = ((e.clientY - r.top) / r.height) * 100;
+    card.style.background = `radial-gradient(circle at ${x}% ${y}%, rgba(238,63,44,0.06), rgba(255,255,255,0.02) 50%)`;
+  });
+  card.addEventListener('mouseleave', () => { card.style.background = ''; });
+});
+</script>
+</body>
+</html>
